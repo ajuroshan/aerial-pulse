@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aerial Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
+          "d3-dsv": "https://cdn.jsdelivr.net/npm/d3-dsv@3/+esm",
+          "d3-geo": "https://cdn.jsdelivr.net/npm/d3-geo@3/+esm",
+          "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient--north"></div>
+      <div class="ambient ambient--equator"></div>
+      <div class="ambient ambient--south"></div>
+      <div id="scene-root" class="scene-root" aria-hidden="true"></div>
+
+      <main class="overlay">
+        <section class="panel hero-panel">
+          <p class="eyebrow">Three.js Earth</p>
+          <h1>Aerial Pulse</h1>
+          <p class="summary">
+            A cinematic world globe tracing free public air routes around the
+            planet with a soft-glow, high-altitude look.
+          </p>
+
+          <div class="hero-actions">
+            <button id="refresh-button" class="refresh-button" type="button">
+              Reload network
+            </button>
+            <span id="status-pill" class="status-pill is-loading">
+              Loading public data
+            </span>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Network summary">
+          <article class="panel stat-card">
+            <span class="stat-label">Displayed hubs</span>
+            <strong id="stat-hubs" class="stat-value">--</strong>
+          </article>
+          <article class="panel stat-card">
+            <span class="stat-label">Route arcs</span>
+            <strong id="stat-routes" class="stat-value">--</strong>
+          </article>
+          <article class="panel stat-card">
+            <span class="stat-label">Longest span</span>
+            <strong id="stat-span" class="stat-value">--</strong>
+          </article>
+          <article class="panel stat-card">
+            <span class="stat-label">Data layer</span>
+            <strong id="stat-source" class="stat-value stat-value--small">--</strong>
+          </article>
+        </section>
+
+        <section class="panel feature-panel">
+          <p class="eyebrow">Featured corridor</p>
+          <h2 id="feature-route" class="feature-route">Loading route network</h2>
+          <p id="feature-detail" class="feature-detail">
+            Pulling the public OpenFlights snapshot and shaping it into a
+            cinematic route layer.
+          </p>
+        </section>
+
+        <section class="panel meta-panel">
+          <p id="source-note" class="meta-copy">
+            This scene loads public route data at runtime and falls back to a
+            bundled sample network if the remote snapshot is unavailable.
+          </p>
+
+          <div class="legend" aria-label="Legend">
+            <div class="legend-row">
+              <span class="legend-swatch legend-swatch--short"></span>
+              <span>Short-haul corridors</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-swatch legend-swatch--long"></span>
+              <span>Long-haul corridors</span>
+            </div>
+          </div>
+
+          <p class="controls-copy">Drag to orbit. Scroll to zoom.</p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
